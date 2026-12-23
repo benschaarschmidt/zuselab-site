@@ -10,7 +10,31 @@
   };
   const split = el => { if (el.dataset.splitDone) return; el.dataset.splitDone = '1'; el.innerHTML = el.textContent.trim().split(/(\s+)/).map((w, i) => w.trim() ? `<span class="w" style="--i:${i}"><span>${w}</span></span>` : w).join(''); };
   q('[data-split]').forEach(split);
-  observe('[data-split]'); observe('.reveal'); observe('.steps'); observe('.term');
+  observe('[data-split]'); observe('.reveal'); observe('.steps'); observe('.term'); observe('.ch');
+
+  // Keep the long, pinned loop readable on touch screens too. The old page
+  // rendered the step layers but never activated one, leaving a large empty
+  // section between the heading and the clock on mobile.
+  const loop = document.querySelector('.loop');
+  const steps = q('.steps li');
+  const dial = document.querySelector('.clock');
+  const dayn = document.querySelector('#dayn');
+  const updateLoop = () => {
+    if (!loop || !steps.length) return;
+    const start = loop.offsetTop;
+    const travel = Math.max(1, loop.offsetHeight - innerHeight);
+    const progress = Math.min(1, Math.max(0, (scrollY - start) / travel));
+    const index = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+    steps.forEach((step, i) => {
+      step.classList.toggle('on', i === index);
+      step.classList.toggle('past', i < index);
+    });
+    dial?.style.setProperty('--lp', progress);
+    if (dayn) dayn.textContent = String(index + 1).padStart(2, '0');
+  };
+  addEventListener('scroll', updateLoop, { passive: true });
+  addEventListener('resize', updateLoop, { passive: true });
+  updateLoop();
   q('.term li').forEach((el, i) => el.style.setProperty('--i', i));
   const clock = document.querySelector('#clock');
   const tick = () => { if (clock) clock.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false }); };
