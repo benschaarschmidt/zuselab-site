@@ -1,0 +1,31 @@
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) root.classList.add('rm');
+  const q = (s, r = document) => [...r.querySelectorAll(s)];
+  const observe = (selector, cls = 'in', threshold = .12) => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(cls); io.unobserve(e.target); } }), { threshold });
+    q(selector).forEach(el => io.observe(el));
+  };
+  const split = el => { if (el.dataset.splitDone) return; el.dataset.splitDone = '1'; el.innerHTML = el.textContent.trim().split(/(\s+)/).map((w, i) => w.trim() ? `<span class="w" style="--i:${i}"><span>${w}</span></span>` : w).join(''); };
+  q('[data-split]').forEach(split);
+  observe('[data-split]'); observe('.reveal'); observe('.steps'); observe('.term');
+  q('.term li').forEach((el, i) => el.style.setProperty('--i', i));
+  const clock = document.querySelector('#clock');
+  const tick = () => { if (clock) clock.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false }); };
+  tick(); setInterval(tick, 1000);
+  const started = Date.UTC(2026, 11, 22);
+  const day = document.querySelector('#dayn');
+  const setDay = () => { if (day) day.textContent = String(Math.min(14, Math.max(1, Math.floor((Date.now() - started) / 864e5) + 1))).padStart(2, '0'); };
+  setDay();
+  q('[data-count]').forEach(el => { const target = Number(el.dataset.count); const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); if (reduced) { el.textContent = el.dataset.pre ? el.dataset.pre + target.toLocaleString('en-US') : target.toLocaleString('en-US'); return; } let n = 0, t = performance.now(); const run = now => { n = Math.min(1, (now - t) / 1200); const v = Math.round(target * (1 - Math.pow(1 - n, 3))); el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-US'); if (n < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }), { threshold: .6 }); io.observe(el); });
+  const videos = q('video[data-src]');
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) { const base = v.dataset.src; v.src = base + (v.canPlayType('video/webm') ? '.webm' : '.mp4'); v.load(); } v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
+  videos.forEach(v => vio.observe(v));
+  const bar = document.querySelector('.prog i');
+  addEventListener('scroll', () => { const max = document.documentElement.scrollHeight - innerHeight; if (bar) bar.style.transform = `scaleX(${max ? scrollY / max : 0})`; }, { passive: true });
+  const canvas = document.querySelector('#gl');
+  if (canvas && !reduced) { const c = canvas.getContext('2d'); let w, h, dots = []; const resize = () => { w = canvas.width = innerWidth * devicePixelRatio; h = canvas.height = innerHeight * devicePixelRatio; canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px'; dots = Array.from({ length: Math.min(90, Math.ceil(innerWidth / 18)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + .4, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18 })); }; const draw = () => { c.clearRect(0, 0, w, h); c.fillStyle = '#e8762c'; dots.forEach(a => { a.x = (a.x + a.vx + w) % w; a.y = (a.y + a.vy + h) % h; c.globalAlpha = .25; c.beginPath(); c.arc(a.x, a.y, a.r * devicePixelRatio, 0, Math.PI * 2); c.fill(); }); requestAnimationFrame(draw); }; addEventListener('resize', resize); resize(); draw(); }
+  q('[data-mag]').forEach(a => a.addEventListener('click', () => { document.querySelector('.cur')?.classList.add('away'); }));
+})();
