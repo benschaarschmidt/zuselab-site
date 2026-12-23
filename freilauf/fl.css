@@ -181,3 +181,10 @@ section,.ch{padding:0 var(--pad)}
 /* reduced motion */
 .rm [data-split] .w>span,.rm .lede span,.rm .ch-t>*,.rm .term li,.rm .steps li{transition:none!important}
 .rm .ph{transform:none}.rm .lap{transform:none}
+
+/* Mobile: chapter copy must stay readable; long product names never break mid-word. */
+@media (max-width:600px){
+  .ch-in{overflow:visible;padding-top:16vh;padding-bottom:18vh;gap:9vh}
+  .ch-h{font-size:clamp(38px,10.5vw,72px);white-space:nowrap;word-break:normal;overflow:visible;letter-spacing:-.02em}
+  .ch-p{max-width:none;font-size:17px;line-height:1.55;margin-bottom:2vh}
+}
