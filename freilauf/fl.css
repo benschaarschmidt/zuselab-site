@@ -188,3 +188,14 @@ section,.ch{padding:0 var(--pad)}
   .ch-h{font-size:clamp(38px,10.5vw,72px);white-space:nowrap;word-break:normal;overflow:visible;letter-spacing:-.02em}
   .ch-p{max-width:none;font-size:17px;line-height:1.55;margin-bottom:2vh}
 }
+
+/* Mobile: the loop is not pinned. All five steps stack and stay fully readable (Ben 23.12. 20:44/20:52). */
+@media (max-width:900px){
+  .loop{height:auto;padding:14vh 0 10vh}
+  .pin{position:relative;height:auto;overflow:visible;padding:0 var(--pad);grid-template-rows:auto auto auto;gap:5vh}
+  .clock{width:min(52vw,220px)}
+  .steps{min-height:0;display:grid;gap:6vh}
+  .steps li,.steps li.past{position:relative;inset:auto;opacity:1;transform:none;filter:none;pointer-events:auto}
+  .steps h3{font-size:clamp(44px,12vw,72px)}
+}
+@media (max-width:900px){.loop{padding-bottom:4vh}.goal{padding-top:10vh}}

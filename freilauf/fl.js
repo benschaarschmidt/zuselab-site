@@ -8,7 +8,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(cls); io.unobserve(e.target); } }), { threshold });
     q(selector).forEach(el => io.observe(el));
   };
-  const split = el => { if (el.dataset.splitDone) return; el.dataset.splitDone = '1'; el.innerHTML = el.textContent.trim().split(/(\s+)/).map((w, i) => w.trim() ? `<span class="w" style="--i:${i}"><span>${w}</span></span>` : w).join(''); };
+  const split = el => { if (el.dataset.splitDone) return; el.dataset.splitDone = '1'; el.innerHTML = el.innerHTML.trim().split(/<br\s*\/?>/i).map(line => { const t = document.createElement('div'); t.innerHTML = line; return t.textContent.trim().split(/(\s+)/).map((w, i) => w.trim() ? `<span class="w" style="--i:${i}"><span>${w}</span></span>` : w).join(''); }).join(' <br>'); };
   q('[data-split]').forEach(split);
   observe('[data-split]'); observe('.reveal'); observe('.steps'); observe('.term'); observe('.ch');
 
@@ -19,8 +19,10 @@
   const steps = q('.steps li');
   const dial = document.querySelector('.clock');
   const dayn = document.querySelector('#dayn');
+  const stacked = matchMedia('(max-width: 900px)');
   const updateLoop = () => {
     if (!loop || !steps.length) return;
+    if (stacked.matches) { steps.forEach(step => step.classList.remove('on', 'past')); dial?.style.setProperty('--lp', 1); if (typeof window.__flSetDay === 'function') window.__flSetDay(); return; }
     const start = loop.offsetTop;
     const travel = Math.max(1, loop.offsetHeight - innerHeight);
     const progress = Math.min(1, Math.max(0, (scrollY - start) / travel));
@@ -42,6 +44,7 @@
   const started = Date.UTC(2026, 11, 22);
   const day = document.querySelector('#dayn');
   const setDay = () => { if (day) day.textContent = String(Math.min(14, Math.max(1, Math.floor((Date.now() - started) / 864e5) + 1))).padStart(2, '0'); };
+  window.__flSetDay = setDay;
   setDay();
   q('[data-count]').forEach(el => { const target = Number(el.dataset.count); const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); if (reduced) { el.textContent = el.dataset.pre ? el.dataset.pre + target.toLocaleString('en-US') : target.toLocaleString('en-US'); return; } let n = 0, t = performance.now(); const run = now => { n = Math.min(1, (now - t) / 1200); const v = Math.round(target * (1 - Math.pow(1 - n, 3))); el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-US'); if (n < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }), { threshold: .6 }); io.observe(el); });
   const videos = q('video[data-src]');
