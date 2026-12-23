@@ -8,8 +8,8 @@
       const r = cv.getBoundingClientRect(); w = Math.round(r.width); h = Math.round(r.height); if (!w || !h) return;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const o = document.createElement('canvas'), oc = o.getContext('2d'); o.width = w; o.height = h;
-      const mob = w < 700, fs = mob ? Math.min(h * .62, w / 3.3) : Math.min(h * .44, w * .44 / 3); oc.font = `900 ${fs}px Inter, "Inter var", system-ui, sans-serif`; oc.textAlign = 'center'; oc.textBaseline = 'middle';
-      const cx = mob ? w * .5 : w * .76, cy = mob ? h * .32 : h * .3; oc.fillText(cv.dataset.word || 'DEALS', cx, cy);
+      const mob = w < 700, fs = mob ? Math.min(h * .34, w / 3.6) : Math.min(h * .44, w * .44 / 3); oc.font = `900 ${fs}px Inter, "Inter var", system-ui, sans-serif`; oc.textAlign = 'center'; oc.textBaseline = 'middle';
+      const cx = mob ? w * .5 : w * .76, cy = mob ? h * .2 : h * .3; oc.fillText(cv.dataset.word || 'DEALS', cx, cy);
       const d = oc.getImageData(0, 0, w, h).data, step = w < 700 ? 6 : 7; pts = [];
       for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 128) pts.push({ x: Math.random() * w, y: Math.random() * h, tx: x + (Math.random() - .5) * 3, ty: y + (Math.random() - .5) * 3, r: Math.random() * 1.6 + 1.1, c: Math.random() < .18 ? '#ffd2c2' : (Math.random() < .5 ? '#ff6b4a' : '#ff8a6a') });
     };
