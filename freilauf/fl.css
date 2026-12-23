@@ -199,3 +199,17 @@ section,.ch{padding:0 var(--pad)}
   .steps h3{font-size:clamp(44px,12vw,72px)}
 }
 @media (max-width:900px){.loop{padding-bottom:4vh}.goal{padding-top:10vh}}
+
+/* crew photo (Ben 23.12. 21:05) */
+.crew{margin:0;padding:0 var(--pad) 18vh}
+.crew-i{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:3/2;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.crew-i img{display:block;width:100%;height:118%;object-fit:cover;transform:translate3d(0,calc((var(--cp,.5) - .5)*-12%),0) scale(1.02);filter:saturate(1.05) contrast(1.04)}
+.crew-i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,8,10,.55)),radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(8,8,10,.5));pointer-events:none}
+.crew figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;margin-top:16px;color:var(--mut)}
+.crew figcaption span:first-child{color:var(--o2)}
+.crew .crew-i{clip-path:inset(8% 6% 8% 6% round 18px);transition:clip-path 1.3s var(--e)}
+.crew.in .crew-i{clip-path:inset(0 0 0 0 round 18px)}
+.rm .crew .crew-i{clip-path:none;transition:none}.rm .crew-i img{transform:none;height:100%}
+@media(max-width:600px){.crew{padding-bottom:10vh}.crew-i{border-radius:12px;aspect-ratio:4/3}}
+.crew-i{max-width:1280px;margin-inline:auto}.crew figcaption{max-width:1280px;margin-inline:auto}
+@media(max-width:900px){.loop{padding-top:4vh}.crew{padding-bottom:6vh}}

@@ -10,7 +10,9 @@
   };
   const split = el => { if (el.dataset.splitDone) return; el.dataset.splitDone = '1'; el.innerHTML = el.innerHTML.trim().split(/<br\s*\/?>/i).map(line => { const t = document.createElement('div'); t.innerHTML = line; return t.textContent.trim().split(/(\s+)/).map((w, i) => w.trim() ? `<span class="w" style="--i:${i}"><span>${w}</span></span>` : w).join(''); }).join(' <br>'); };
   q('[data-split]').forEach(split);
-  observe('[data-split]'); observe('.reveal'); observe('.steps'); observe('.term'); observe('.ch');
+  observe('[data-split]'); observe('.reveal'); observe('.steps'); observe('.term'); observe('.ch'); observe('.crew', 'in', .15);
+  const crew = document.querySelector('.crew-i');
+  if (crew && !reduced) { const upd = () => { const r = crew.getBoundingClientRect(); crew.style.setProperty('--cp', Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)))); }; addEventListener('scroll', upd, { passive: true }); upd(); }
 
   // Keep the long, pinned loop readable on touch screens too. The old page
   // rendered the step layers but never activated one, leaving a large empty
