@@ -214,31 +214,41 @@ section,.ch{padding:0 var(--pad)}
 .crew-i{max-width:1280px;margin-inline:auto}.crew figcaption{max-width:1280px;margin-inline:auto}
 @media(max-width:900px){.loop{padding-top:4vh}.crew{padding-bottom:6vh}}
 
-/* E04 Tamaluma: chapter in the Tamaluma look (paper, airmail red/blue, Fraunces) */
-.ch-tm .ch-in:before{background:radial-gradient(70% 60% at 75% 45%,rgba(196,53,28,.10),transparent 70%),linear-gradient(180deg,#f1e7d1,#e7dabd);clip-path:none}
-.ch-tm .ch-n span{color:#1f3f66}.ch-tm .ch-n span:first-child{color:#a42a14}
-.ch-tm .ch-h{font:700 clamp(56px,6.4vw,124px)/.95 "Fraunces",Georgia,serif;letter-spacing:-.025em;color:#19130e;white-space:nowrap;word-break:normal}
-.ch-tm .ch-k{color:#a42a14;font-weight:600}
-.ch-tm .ch-p{color:#3a3128}
-.ch-tm .ch-f li{color:#5f5443;border-top-color:rgba(164,42,20,.55)}
-.ch-tm .ch-f b{color:#19130e}
-.ch-tm .go{background:#a42a14;color:#fff8ec}.ch-tm .go:before{background:#19130e}
-.tm-pc{position:absolute;margin:0;aspect-ratio:4/5;padding:clamp(9px,1vw,14px);background:#fbf6ea repeating-linear-gradient(135deg,#c4351c 0 14px,#fbf6ea 14px 22px,#1f3f66 22px 36px,#fbf6ea 36px 44px);box-shadow:0 40px 70px -30px rgba(25,19,14,.55),0 2px 0 rgba(25,19,14,.08);transition:transform 1.2s var(--e)}
-.tm-pc img{display:block;width:100%;height:100%;object-fit:cover;border:clamp(6px,.7vw,10px) solid #fbf6ea;background:#e7dabd}
-.tm-a{right:6%;top:0;width:min(60%,430px);transform:rotate(-3deg);z-index:2}
-.tm-b{left:4%;bottom:6%;width:min(40%,280px);transform:rotate(7deg)}
-.ch-tm:not(.in) .tm-a{transform:translateY(30px) rotate(-6deg)}.ch-tm:not(.in) .tm-b{transform:translateY(50px) rotate(12deg)}
-.tm-v:hover .tm-a{transform:rotate(-1deg) translateY(-6px)}.tm-v:hover .tm-b{transform:rotate(9deg) translateX(-10px)}
-.tm-st{position:absolute;top:clamp(16px,1.8vw,26px);right:clamp(16px,1.8vw,26px);display:grid;place-items:center;width:clamp(58px,6vw,92px);aspect-ratio:4/5;background:#c4351c;color:#fff8ec;outline:2px dashed #fbf6ea;outline-offset:-6px;font:400 clamp(8px,.7vw,10px)/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 0 4px #fbf6ea;padding:8px 4px 10px}
-.tm-st b{font:700 clamp(22px,2.4vw,36px)/1 "Fraunces",Georgia,serif;letter-spacing:0;text-transform:none}
-.tm-b .tm-st{width:clamp(44px,4vw,62px)}.tm-b .tm-st b{font-size:clamp(16px,1.6vw,24px)}
-.tm-pm{position:absolute;left:clamp(22px,2.4vw,34px);bottom:clamp(22px,2.4vw,34px);padding:8px 12px;border:1.5px solid rgba(255,248,236,.85);border-radius:999px;color:#fff8ec;font-size:10px;letter-spacing:.16em;transform:rotate(-8deg);text-shadow:0 1px 6px rgba(0,0,0,.45)}
-.tm-cr{position:absolute;left:0;bottom:-34px;color:#5f5443;font-size:9.5px;letter-spacing:.1em;text-transform:none}
-.rm .tm-pc{transition:none}
+/* E04 Tamaluma: chapter in the Tamaluma look (Maison: bone paper, ink, rouge; Newsreader and Manrope, OFL) */
+@font-face{font-family:"Newsreader";src:url(media/tm/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(media/tm/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url(media/tm/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+.ch-tm{--tk:#15120f;--tr:#7a1420;--tb:#f3efe8;--tm:#6b645b;color:var(--tk)}
+.ch-tm .ch-in:before{background:linear-gradient(180deg,#f3efe8,#ece6dc);clip-path:none}
+.ch-tm .ch-in:after{content:"";position:absolute;left:var(--pad);right:var(--pad);top:9vh;height:1px;background:var(--tk);opacity:.85}
+.ch-tm .ch-n{font:500 10.5px/1.4 "Manrope",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--tm)}
+.ch-tm .ch-n span:first-child{color:var(--tr)}
+.ch-tm .ch-h{font:200 clamp(64px,8.4vw,168px)/1.04 "Newsreader",Georgia,serif;letter-spacing:-.045em;color:var(--tk);white-space:nowrap;word-break:normal;margin:18px 0 14px}
+.ch-tm [data-split] .w{padding-top:.14em;margin-top:-.14em}
+.ch-tm .ch-k{font:300 clamp(22px,2.1vw,34px)/1.18 "Newsreader",Georgia,serif;letter-spacing:-.01em;color:var(--tk);max-width:20em;margin-bottom:22px}
+.ch-tm .ch-k i{color:var(--tr);font-style:italic}
+.ch-tm .ch-p{font:400 clamp(16px,1.15vw,18px)/1.6 "Newsreader",Georgia,serif;color:#3b3631;max-width:44ch}
+.ch-tm .ch-f li{font:500 10px/1.5 "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--tm);border-top:1px solid var(--tk)}
+.ch-tm .ch-f b{font:200 clamp(36px,3.4vw,58px)/1 "Newsreader",Georgia,serif;letter-spacing:-.03em;color:var(--tk);margin-bottom:8px}
+.ch-tm .ch-f li:nth-child(2) b{font-style:italic;color:var(--tr)}
+.ch-tm .go{border-radius:0;background:var(--tk);color:var(--tb);font:500 11px "Manrope",sans-serif;letter-spacing:.22em}
+.ch-tm .go:before{background:var(--tr)}
+.tm-v{height:min(70vh,700px)}
+.tm-v figure{position:absolute;margin:0;overflow:hidden;transition:transform 1.6s var(--e),opacity 1.4s var(--e)}
+.tm-v img{display:block;width:100%;height:100%;object-fit:cover}
+.tm-a{right:0;top:0;width:76%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 20%,#000 74%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 20%,#000 74%,transparent 100%);mask-composite:intersect}
+.tm-a img{transform:scale(1.06);transition:transform 2.4s var(--e)}
+.tm-b{left:0;bottom:7%;width:46%;aspect-ratio:3/4;-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 58%,transparent 100%)}
+.ch-tm:not(.in) .tm-a{opacity:0;transform:translateX(4%)}
+.ch-tm:not(.in) .tm-b{opacity:0;transform:translateY(8%)}
+.ch-tm.in .tm-a img{transform:none}
+.tm-cap{position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--tk);padding-top:8px;font:500 10px/1.4 "Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--tm);z-index:1}
+.tm-cr{position:absolute;left:0;bottom:-54px;font:italic 400 12px/1.4 "Newsreader",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--tm)}
+@media(prefers-reduced-motion:reduce){.tm-v figure,.tm-a img{transition:none}.ch-tm:not(.in) .tm-a,.ch-tm:not(.in) .tm-b{opacity:1;transform:none}}
 @media(max-width:900px){
-  .tm-v{aspect-ratio:1/1.05}
-  .tm-a{right:2%;width:66%}
-  .tm-b{left:0;bottom:8%;width:44%}
-  .tm-cr{bottom:-28px}
+  .tm-v{height:auto;aspect-ratio:1/1.08;margin-bottom:56px}
+  .tm-a{width:80%}
+  .tm-b{width:48%;bottom:6%}
+  .ch-tm .ch-in:after{top:7vh}
 }
-@media(max-width:600px){.ch-tm .ch-h{font-size:clamp(44px,13vw,76px);letter-spacing:-.03em}}
+@media(max-width:600px){.ch-tm .ch-h{font-size:clamp(52px,17vw,84px)}.ch-tm .ch-f b{font-size:34px}}
