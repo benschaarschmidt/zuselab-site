@@ -215,16 +215,17 @@ section,.ch{padding:0 var(--pad)}
 .crew-i{max-width:1280px;margin-inline:auto}.crew figcaption{max-width:1280px;margin-inline:auto}
 @media(max-width:900px){.loop{padding-top:4vh}.crew{padding-bottom:6vh}}
 
-/* E04 Tamaluma: chapter in the Tamaluma look (Maison: bone paper, ink, rouge; Newsreader and Manrope, OFL) */
+/* E04 Tamaluma: chapter in the Tamaluma look (Maison: bone paper, ink, rouge; wordmark Cormorant 500, Newsreader and Manrope, all OFL) */
 @font-face{font-family:"Newsreader";src:url(media/tm/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(media/tm/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant WM";src:url(media/tm/cormorant-wm.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Manrope";src:url(media/tm/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
 .ch-tm{--tk:#15120f;--tr:#7a1420;--tb:#f3efe8;--tm:#6b645b;color:var(--tk)}
 .ch-tm .ch-in:before{background:linear-gradient(180deg,#f3efe8,#ece6dc);clip-path:none}
 .ch-tm .ch-in:after{content:"";position:absolute;left:var(--pad);right:var(--pad);top:9vh;height:1px;background:var(--tk);opacity:.85}
 .ch-tm .ch-n{font:500 10.5px/1.4 "Manrope",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--tm)}
 .ch-tm .ch-n span:first-child{color:var(--tr)}
-.ch-tm .ch-h{font:200 clamp(64px,8.4vw,168px)/1.04 "Newsreader",Georgia,serif;letter-spacing:-.045em;color:var(--tk);white-space:nowrap;word-break:normal;margin:18px 0 14px}
+.ch-tm .ch-h{font:500 clamp(48px,5.3vw,116px)/1.04 "Cormorant WM","Cormorant Garamond",Garamond,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tk);white-space:nowrap;word-break:normal;margin:18px 0 14px}
 .ch-tm [data-split] .w{padding-top:.14em;margin-top:-.14em}
 .ch-tm .ch-k{font:300 clamp(22px,2.1vw,34px)/1.18 "Newsreader",Georgia,serif;letter-spacing:-.01em;color:var(--tk);max-width:20em;margin-bottom:22px}
 .ch-tm .ch-k i{color:var(--tr);font-style:italic}
@@ -258,4 +259,4 @@ section,.ch{padding:0 var(--pad)}
   .tm-b{width:48%;bottom:6%}
   .ch-tm .ch-in:after{top:7vh}
 }
-@media(max-width:600px){.ch-tm .ch-h{font-size:clamp(52px,17vw,84px)}.ch-tm .ch-f b{font-size:34px}}
+@media(max-width:600px){.ch-tm .ch-h{font-size:clamp(40px,12.5vw,66px);letter-spacing:.1em}.ch-tm .ch-f b{font-size:34px}}
