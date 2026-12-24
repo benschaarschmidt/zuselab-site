@@ -233,12 +233,18 @@ section,.ch{padding:0 var(--pad)}
 .ch-tm .ch-f li:nth-child(2) b{font-style:italic;color:var(--tr)}
 .ch-tm .go{border-radius:0;background:var(--tk);color:var(--tb);font:500 11px "Manrope",sans-serif;letter-spacing:.22em}
 .ch-tm .go:before{background:var(--tr)}
+.ch-tm .tm-chf{display:flex;align-items:flex-end;gap:18px;margin:26px 0 22px;border-top:1px solid var(--tk);padding-top:14px}
+.ch-tm .tm-fill{font:300 clamp(96px,10vw,176px)/.8 "Newsreader",Georgia,serif;letter-spacing:-.06em;color:var(--tr);background:var(--tr) url(media/tm/indonesien-kopf-a-560.webp) 60% 72%/180% auto no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ch-tm .tm-chc{font:500 10.5px/1.6 "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--tm);max-width:22em;padding-bottom:8px}
+.ch-tm .tm-chc i{display:block;font:italic 300 17px/1.35 "Newsreader",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--tk);margin-top:6px}
+.ch-tm .tm-go{display:inline-block;font:italic 300 clamp(22px,1.8vw,28px)/1.2 "Newsreader",Georgia,serif;color:var(--tk);text-decoration:none;border-bottom:1px solid var(--tr);padding-bottom:2px}
+.ch-tm .tm-go:hover,.ch-tm .tm-go:focus-visible{color:var(--tr)}
 .tm-v{height:min(70vh,700px)}
 .tm-v figure{position:absolute;margin:0;overflow:hidden;transition:transform 1.6s var(--e),opacity 1.4s var(--e)}
 .tm-v img{display:block;width:100%;height:100%;object-fit:cover}
-.tm-a{right:0;top:0;width:76%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 20%,#000 74%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 20%,#000 74%,transparent 100%);mask-composite:intersect}
+.tm-a{right:0;top:0;width:76%;height:100%;}
 .tm-a img{transform:scale(1.06);transition:transform 2.4s var(--e)}
-.tm-b{left:0;bottom:7%;width:46%;aspect-ratio:3/4;-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 58%,transparent 100%)}
+.tm-b{left:0;bottom:7%;width:46%;aspect-ratio:3/4;outline:10px solid var(--tb)}
 .ch-tm:not(.in) .tm-a{opacity:0;transform:translateX(4%)}
 .ch-tm:not(.in) .tm-b{opacity:0;transform:translateY(8%)}
 .ch-tm.in .tm-a img{transform:none}
