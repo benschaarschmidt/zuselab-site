@@ -215,18 +215,17 @@ section,.ch{padding:0 var(--pad)}
 .crew-i{max-width:1280px;margin-inline:auto}.crew figcaption{max-width:1280px;margin-inline:auto}
 @media(max-width:900px){.loop{padding-top:4vh}.crew{padding-bottom:6vh}}
 
-/* E04 Tamaluma: chapter in the Tamaluma look (Maison: bone paper, ink, rouge; wordmark Cormorant 500, Newsreader and Manrope, all OFL) */
+/* E04 Tamaluma: chapter in the Tamaluma look (Maison: bone paper, ink, rouge; wordmark as SVG paths, Newsreader and Manrope, all OFL) */
 @font-face{font-family:"Newsreader";src:url(media/tm/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(media/tm/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
-@font-face{font-family:"Cormorant WM";src:url(media/tm/cormorant-wm.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Manrope";src:url(media/tm/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
 .ch-tm{--tk:#15120f;--tr:#7a1420;--tb:#f3efe8;--tm:#6b645b;color:var(--tk)}
 .ch-tm .ch-in:before{background:linear-gradient(180deg,#f3efe8,#ece6dc);clip-path:none}
 .ch-tm .ch-in:after{content:"";position:absolute;left:var(--pad);right:var(--pad);top:9vh;height:1px;background:var(--tk);opacity:.85}
 .ch-tm .ch-n{font:500 10.5px/1.4 "Manrope",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--tm)}
 .ch-tm .ch-n span:first-child{color:var(--tr)}
-.ch-tm .ch-h{font:500 clamp(48px,5.3vw,116px)/1.04 "Cormorant WM","Cormorant Garamond",Garamond,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tk);white-space:nowrap;word-break:normal;margin:18px 0 14px}
-.ch-tm [data-split] .w{padding-top:.14em;margin-top:-.14em}
+.ch-tm .ch-h{margin:26px 0 28px;line-height:0;font-size:0}
+.ch-tm .tm-wm img{display:block;width:clamp(260px,36vw,540px);max-width:100%;height:auto}
 .ch-tm .ch-k{font:300 clamp(22px,2.1vw,34px)/1.18 "Newsreader",Georgia,serif;letter-spacing:-.01em;color:var(--tk);max-width:20em;margin-bottom:22px}
 .ch-tm .ch-k i{color:var(--tr);font-style:italic}
 .ch-tm .ch-p{font:400 clamp(16px,1.15vw,18px)/1.6 "Newsreader",Georgia,serif;color:#3b3631;max-width:44ch}
@@ -259,7 +258,7 @@ section,.ch{padding:0 var(--pad)}
   .tm-b{width:48%;bottom:6%}
   .ch-tm .ch-in:after{top:7vh}
 }
-@media(max-width:600px){.ch-tm .ch-h{font-size:clamp(40px,12.5vw,66px);letter-spacing:.1em}.ch-tm .ch-f b{font-size:34px}}
+@media(max-width:600px){.ch-tm .tm-wm img{width:100%}.ch-tm .ch-f b{font-size:34px}}
 
 /* E05 Kolam: dark indigo stage, dot grid, glowing line (colours from kolam.zuselab.com) */
 .ch-ko .ch-in:before{background:radial-gradient(circle,rgba(243,230,200,.22) 0 1.3px,transparent 1.8px) 0 0/30px 30px,radial-gradient(70% 60% at 72% 45%,rgba(245,165,36,.20),transparent 70%),linear-gradient(180deg,#131743,#07081a);-webkit-mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,.55));mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,.55));clip-path:none}
