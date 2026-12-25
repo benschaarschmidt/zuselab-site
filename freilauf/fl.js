@@ -49,7 +49,8 @@
   window.__flSetDay = setDay;
   setDay();
   q('[data-count]').forEach(el => { const target = Number(el.dataset.count); const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); if (reduced) { el.textContent = el.dataset.pre ? el.dataset.pre + target.toLocaleString('en-US') : target.toLocaleString('en-US'); return; } let n = 0, t = performance.now(); const run = now => { n = Math.min(1, (now - t) / 1200); const v = Math.round(target * (1 - Math.pow(1 - n, 3))); el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-US'); if (n < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }), { threshold: .6 }); io.observe(el); });
-  const videos = q('video[data-src]');
+  // Reduced motion: never load or play the screen recordings, the poster image stays.
+  const videos = reduced ? [] : q('video[data-src]');
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) { const base = v.dataset.src; v.src = base + (v.canPlayType('video/webm') ? '.webm' : '.mp4'); v.load(); } v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
   videos.forEach(v => vio.observe(v));
   const bar = document.querySelector('.prog i');

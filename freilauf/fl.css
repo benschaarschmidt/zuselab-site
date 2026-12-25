@@ -260,3 +260,15 @@ section,.ch{padding:0 var(--pad)}
   .ch-tm .ch-in:after{top:7vh}
 }
 @media(max-width:600px){.ch-tm .ch-h{font-size:clamp(40px,12.5vw,66px);letter-spacing:.1em}.ch-tm .ch-f b{font-size:34px}}
+
+/* E05 Kolam: dark indigo stage, dot grid, glowing line (colours from kolam.zuselab.com) */
+.ch-ko .ch-in:before{background:radial-gradient(circle,rgba(243,230,200,.22) 0 1.3px,transparent 1.8px) 0 0/30px 30px,radial-gradient(70% 60% at 72% 45%,rgba(245,165,36,.20),transparent 70%),linear-gradient(180deg,#131743,#07081a);-webkit-mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,.55));mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,.55));clip-path:none}
+.ch-ko .ch-h{color:#fff8ea;filter:drop-shadow(0 0 10px rgba(245,165,36,.55)) drop-shadow(0 0 34px rgba(245,165,36,.3))}
+.ch-ko .ch-p{color:#ddd9e8}
+.ch-ko .ch-f li{color:#b9b6cf}
+.ch-ko .dev{box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,230,200,.12),0 0 80px -20px rgba(245,165,36,.35)}
+.ch-ko .dev video{background:#121640}
+@media(max-width:600px){.ch-ko .ch-h{font-size:clamp(64px,19vw,104px);letter-spacing:.01em}}
+.ch-ko .ch-n .ko-l,.ch-ko .ch-n .ko-l span{white-space:nowrap;word-spacing:.6em;color:var(--c2)}
+/* Mobile: the phone mockup would cover the kolam's right-hand loops, so only the stage recording shows (not loaded when hidden) */
+@media(max-width:600px){.ch-ko .ph{display:none}.ch-ko .ch-v{aspect-ratio:16/10}.ch-ko .lap{width:100%;top:0}}
