@@ -258,6 +258,7 @@ section,.ch{padding:0 var(--pad)}
   .tm-b{width:48%;bottom:6%}
   .ch-tm .ch-in:after{top:7vh}
 }
+@media(max-width:359px){.ch-tm .tm-chf{flex-direction:column;align-items:flex-start;gap:10px}.ch-tm .tm-chc{max-width:none}}
 @media(max-width:600px){.ch-tm .ch-h{margin-bottom:32px}.ch-tm .tm-wm img{width:92%}.ch-tm .ch-f b{font-size:34px}}
 
 /* E05 Kolam: dark indigo stage, dot grid, glowing line (colours from kolam.zuselab.com) */
