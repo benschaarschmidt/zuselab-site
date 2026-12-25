@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  const de = root.lang === 'de', LOC = de ? 'de-DE' : 'en-US';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) root.classList.add('rm');
   const q = (s, r = document) => [...r.querySelectorAll(s)];
@@ -41,14 +42,14 @@
   updateLoop();
   q('.term li').forEach((el, i) => el.style.setProperty('--i', i));
   const clock = document.querySelector('#clock');
-  const tick = () => { if (clock) clock.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false }); };
+  const tick = () => { if (clock) clock.textContent = new Date().toLocaleTimeString(de ? 'de-DE' : 'en-GB', { hour12: false }); };
   tick(); setInterval(tick, 1000);
   const started = Date.UTC(2026, 11, 22);
   const day = document.querySelector('#dayn');
   const setDay = () => { if (day) day.textContent = String(Math.min(14, Math.max(1, Math.floor((Date.now() - started) / 864e5) + 1))).padStart(2, '0'); };
   window.__flSetDay = setDay;
   setDay();
-  q('[data-count]').forEach(el => { const target = Number(el.dataset.count); const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); if (reduced) { el.textContent = el.dataset.pre ? el.dataset.pre + target.toLocaleString('en-US') : target.toLocaleString('en-US'); return; } let n = 0, t = performance.now(); const run = now => { n = Math.min(1, (now - t) / 1200); const v = Math.round(target * (1 - Math.pow(1 - n, 3))); el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-US'); if (n < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }), { threshold: .6 }); io.observe(el); });
+  q('[data-count]').forEach(el => { const target = Number(el.dataset.count); const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); if (reduced) { el.textContent = (el.dataset.pre || '') + target.toLocaleString(LOC) + (el.dataset.suf || ''); return; } let n = 0, t = performance.now(); const run = now => { n = Math.min(1, (now - t) / 1200); const v = Math.round(target * (1 - Math.pow(1 - n, 3))); el.textContent = (el.dataset.pre || '') + v.toLocaleString(LOC) + (el.dataset.suf || ''); if (n < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }), { threshold: .6 }); io.observe(el); });
   // Reduced motion: never load or play the screen recordings, the poster image stays.
   const videos = reduced ? [] : q('video[data-src]');
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) { const base = v.dataset.src; v.src = base + (v.canPlayType('video/webm') ? '.webm' : '.mp4'); v.load(); } v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });

@@ -29,12 +29,14 @@ main,footer,.top{position:relative;z-index:2}
 @media (prefers-reduced-motion:no-preference){.tc .dot{animation:bl 1.6s infinite}}
 @keyframes bl{50%{opacity:.25}}
 .back{text-decoration:none;color:#fff}
+.tr{display:flex;align-items:center;gap:22px}.lang{display:flex;gap:7px;align-items:center;color:#fff;font-size:12px;letter-spacing:.14em}.lang a{color:#fff;text-decoration:none;opacity:.55}.lang a[aria-current]{opacity:1;border-bottom:1px solid currentColor}.lang a:hover,.lang a:focus-visible{opacity:1}.lang span{opacity:.35}
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:21;pointer-events:none}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--o2));transform-origin:0 50%;transform:scaleX(var(--sp,0))}
 @media(max-width:700px){.tc{display:none}}
 @media(max-width:700px){
   .top{padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;background:linear-gradient(180deg,rgba(8,8,10,.94),rgba(8,8,10,.72),transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);mix-blend-mode:normal}
   .wm,.back{color:var(--fg)}
   .back{font-size:10px;letter-spacing:.1em}
+  .tr{gap:14px}.lang{font-size:10px;letter-spacing:.1em;color:var(--fg)}.lang a{color:var(--fg)}
 }
 
 .cur{display:none}
